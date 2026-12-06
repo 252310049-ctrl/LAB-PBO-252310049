@@ -1,25 +1,23 @@
 package com.ibik.pbo.Pembelajaran;
 
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
 public class Latihan01 extends JFrame {
 
-    private static final String TEXT_JEPANG = "\u30CF\u30ED\u30FC";
-    private static final String TEXT_THAI = "\u0E17\u0E38\u0E01\u0E04\u0E19";
-
     Latihan01() {
-        setSize(300, 120);
+        pack();
         setLocationRelativeTo(null);
+        setSize(200, 120);
         setTitle("Latihan 01");
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        setLayout(new FlowLayout());
         GenerateUI(this);
         setVisible(true);
     }
@@ -29,30 +27,37 @@ public class Latihan01 extends JFrame {
     }
 
     private void GenerateUI(Latihan01 frame) {
-        JButton button1 = new JButton(TEXT_JEPANG);
-        JButton button2 = new JButton(TEXT_THAI);
-        JButton button3 = new JButton("IBIK");
+        final String teksJepang = "\u30CF\u30ED\u30FC";
+        final String teksThai = "\u0E17\u0E38\u0E01\u0E04\u0E19";
 
+        final Font fontThai = new Font("Tahoma", Font.PLAIN, 12);
+
+        JButton button1 = new JButton(teksJepang);
         button1.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 JOptionPane.showMessageDialog(null,
-                        TEXT_JEPANG + " is a word for 'Hello'",
-                        "You just click " + TEXT_JEPANG,
+                        teksJepang + " is a word for 'Hello'",
+                        "You just click " + teksJepang,
                         JOptionPane.INFORMATION_MESSAGE);
             }
         });
 
+        JButton button2 = new JButton(teksThai);
+        button2.setFont(fontThai);
         button2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                JLabel pesan = new JLabel(teksThai + " is a word for 'Everyone'");
+                pesan.setFont(fontThai);
                 JOptionPane.showMessageDialog(null,
-                        TEXT_THAI + " is a word for 'Everyone'",
-                        "You just click " + TEXT_THAI,
+                        pesan,
+                        "You just click " + teksThai,
                         JOptionPane.INFORMATION_MESSAGE);
             }
         });
 
+        JButton button3 = new JButton("IBIK");
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -66,5 +71,6 @@ public class Latihan01 extends JFrame {
         frame.add(button1);
         frame.add(button2);
         frame.add(button3);
+        frame.setLayout(new FlowLayout());
     }
 }
